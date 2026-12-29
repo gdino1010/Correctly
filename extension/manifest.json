@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SpellWise — Learn by correcting",
+  "version": "0.1.0",
+  "description": "Experimental offline spelling practice for Google Docs.",
+  "permissions": ["storage"],
+  "action": {"default_title": "SpellWise", "default_popup": "popup.html"},
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{
+    "matches": ["https://docs.google.com/document/d/*"],
+    "js": ["bootstrap.js"],
+    "run_at": "document_start"
+  }, {
+    "matches": ["https://docs.google.com/document/d/*"],
+    "js": ["engine.js", "docs-adapter.js", "content.js"],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["docs-bootstrap.js"],
+    "matches": ["https://docs.google.com/*"]
+  }],
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'self'"}
+}

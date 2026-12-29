@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpellWise</title><link rel="stylesheet" href="popup.css"><script src="popup.js" defer></script></head>
+<body>
+  <header><span class="logo">✓</span><h1>SpellWise</h1></header>
+  <p>Learn by correcting · Offline</p>
+  <label class="row" for="enabled">Enable in Google Docs <input id="enabled" type="checkbox" checked></label>
+  <label for="mode">Practice popup</label>
+  <select id="mode"><option value="anchored">Above misspelled word</option><option value="modal">Full-screen overlay</option></select>
+  <label for="theme">Appearance</label>
+  <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+  <p id="connection" role="status">Checking document…</p>
+  <div class="stats"><div><strong id="attempts">0</strong><span>Practiced</span></div><div><strong id="accuracy">—</strong><span>First try</span></div><div><strong id="fixed">0</strong><span>Fixed</span></div></div>
+  <button id="demo" type="button">Open practice demo ↗</button>
+  <footer>Experimental Google Docs integration. Your writing stays in this browser. The demo has its own progress.</footer>
+</body></html>

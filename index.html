@@ -1,14 +1,24 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>correctly</title>
-  </head>
-  <body>
-    <p>hello</p>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SpellWise — Learn by correcting</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="top"><div class="logo"><span class="logo-icon">✓</span>SpellWise</div><div class="top-right"><span class="hint" id="offline">● Works offline</span><button class="small-btn" id="theme" type="button">☾ Dark mode</button></div></header>
+  <section class="hero"><p class="eyebrow">Learn while you write</p><h1>Don't just fix spelling mistakes.<br>Learn from them.</h1><p>Write something, find a misspelled word, and type the correction yourself. No accounts, no downloads, no sending your writing anywhere.</p></section>
+  <section class="stats" aria-label="Your practice statistics"><div class="stat"><div class="label">Words practiced</div><div class="value" id="practiced">0</div></div><div class="stat"><div class="label">First-try accuracy</div><div class="value" id="accuracy">—</div></div><div class="stat"><div class="label">Mistakes fixed</div><div class="value" id="fixed">0</div></div></section>
+  <section class="panel"><div class="panel-head"><h2>✍ Your writing</h2><span class="hint" id="word-count">0 words</span></div><div class="popup-settings"><label class="hint" for="popup-mode">Correction popup:</label><select id="popup-mode"><option value="modal">Full-screen overlay</option><option value="anchored">Above misspelled word</option></select></div><div class="editor-wrap"><div class="editor-mirror" id="editor-mirror" aria-hidden="true"><div class="editor-mirror-inner" id="editor-mirror-inner"></div></div><textarea id="editor" class="editor" spellcheck="false" autocorrect="off" placeholder="Start typing here... e.g. I went to the restaraunt and recieved my order."></textarea></div><div class="editor-foot"><span class="hint">Click an underlined word directly in your writing to practice its spelling.</span><div class="row"><button id="sample" type="button" class="text-button">Try sample text</button><button id="clear" type="button" class="text-button">Clear</button></div></div></section>
+  <section class="panel"><div class="panel-head"><h2>Spelling review</h2><span id="status" class="pill all-good">Ready</span></div><div class="hint" style="margin-bottom:13px">Click an underlined word to practice its correct spelling.</div><div class="preview" id="preview" aria-live="polite"><span class="empty">Your text will appear here with spelling suggestions.</span></div></section>
+  <section class="panel"><div class="panel-head"><h2>Need something to try?</h2></div><div class="examples"><button type="button" class="example" data-text="I went to the restaraunt and recieved my order.">Restaurant & received</button><button type="button" class="example" data-text="Definately, I beleive tommorow will be a beutiful day.">Common mistakes</button><button type="button" class="example" data-text="I seperate my work becuase I always forget thier names.">Tricky words</button></div></section>
+  <div class="footer">Local prototype · Your writing stays in this browser · Progress is saved on this device<br>This prototype checks spelling, not grammar, and may miss words or flag names and uncommon terms.</div>
+</main>
+<div id="overlay" class="overlay" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="row" style="justify-content:space-between"><span class="eyebrow" style="margin:0">Spelling practice</span><button type="button" class="close" id="dismiss" aria-label="Close">×</button></div><h2 id="modal-title">Type the correct word</h2><p>Instead of clicking to fix the error, type the spelling yourself.</p><div class="fine" style="margin-bottom:7px">Correct spelling</div><div class="answer" id="answer"></div><label for="attempt">Now type it from memory</label><input id="attempt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the word here..."><div id="feedback" class="feedback" role="status"></div><div class="modal-actions"><button type="button" class="text-button" id="cancel">Skip for now</button><button type="button" class="button" id="submit">Check & fix word →</button></div></div></div>
+<script src="./extension/engine.js" defer></script>
+<script src="./src/main.js" defer></script>
+</body>
 </html>
